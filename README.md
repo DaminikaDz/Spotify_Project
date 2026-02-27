@@ -1,32 +1,36 @@
-To jest aplikacja, która pobiera dane ze Spotify i pozwala stworzyć
-własną kolekcję ulubionych albumów. Wyświetla ona informacje o albumach, statystyki
-wasnej kolekcji, daje rekomendacje piosenek na podstawie zapisanych albumów.
+Description
 
-Funkcjonalność:
+This is an application that retrieves data from Spotify and allows users to create their own collection of favorite albums. It displays album information, statistics of the user’s collection, and provides song recommendations based on saved albums.
 
- 1 ﻿﻿wyswietlanie informaci o albumie
- 
- 2 wyświetlanie statystyki kolekcji
- 
- 3 ﻿﻿zapisywanie albumów
- 
- 4 ﻿﻿filtrowanie swojej kolekcji
- 
- 5 ﻿﻿dodanie albumu do kolekcji
- 
- 6 usuwanie albumu z kolekcji
- 
- 7 ﻿﻿eksportowanie kolekcji do pliku
- 
- 8 ﻿﻿wczytywanie kolekcji z pliku
- 
- 9 ﻿﻿proponowane piosenki na podstawie zapisanych albumów
- 
- 10 znajdowanie nowych piosenek
+Functionality
+
+1. Displaying album information
+
+2. Displaying collection statistics
+
+3. Saving albums
+
+4. Filtering the collection
+
+5. Adding an album to the collection
+
+6. Removing an album from the collection
+
+7. Exporting the collection to a file
+
+8. Loading the collection from a file
+
+9. Suggested songs based on saved albums
+
+10. Finding new songs
  
 
-Żeby odpalić Spring Boot: przejść ścieżkę SpotifySpringBoot\src\main\java\spotify\SpotifyApp\SpotifyAppApplication.java 
+Running the Spring Boot application
 
-Wywołać klasę SpotifyAppApplication.java 
+To run the Spring Boot application:
+go to the path
+SpotifySpringBoot\src\main\java\spotify\SpotifyApp\SpotifyAppApplication.java 
 
-Wpisać w przeglądarce http://localhost:8080/albums
+Run the class SpotifyAppApplication.java 
+
+Enter in the browser http://localhost:8080/albums
