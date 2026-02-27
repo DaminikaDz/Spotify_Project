@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Album Collection</title>
+    <link th:href="@{/css/spotify.css}" rel="stylesheet" />
+</head>
+<body>
+<h1>Album Collection</h1>
+
+<div class="container">
+    <div class="left-column">
+        <h3>Add Album</h3>
+        <form th:action="@{/albums/add}" method="post">
+            <input type="text" name="albumName" placeholder="Album name" />
+            <button type="submit">Add</button>
+        </form>
+        <hr />
+        <h4>My Albums</h4>
+        <div class="album-list">
+            <div th:each="alb : ${albums}" class="album-item">
+                <a th:href="@{/albums(tab='album', selectedAlbumId=${alb.id})}"
+                   th:text="${alb.name}" class="album-name">Album Name</a>
+
+                <form th:action="@{/albums/delete}" method="post" class="delete-form">
+                    <input type="hidden" name="albumId" th:value="${alb.id}" />
+                    <button type="submit" class="delete-btn">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="right-column">
+        <div class="tabs">
+            <a th:classappend="${currentTab} == 'album' ? 'active' : ''"
+               th:href="@{/albums(tab='album', selectedAlbumId=${selectedAlbumId})}">Album</a>
+            <a th:classappend="${currentTab} == 'collection' ? 'active' : ''"
+               th:href="@{/albums(tab='collection')}">Collection</a>
+            <a th:classappend="${currentTab} == 'similar' ? 'active' : ''"
+               th:href="@{/albums(tab='similar')}">Similar</a>
+            <a th:classappend="${currentTab} == 'filter' ? 'active' : ''"
+               th:href="@{/albums(tab='filter')}">Filter</a>
+        </div>
+
+        <div th:if="${errorMessage}">
+            <p style="color:red;" th:text="${errorMessage}"></p>
+        </div>
+
+        <div th:switch="${currentTab}">
+            <!-- Gdy tab = 'album' -->
+            <div th:case="'album'">
+                <div th:if="${selectedAlbumStats != null}" class="album-info-container">
+                    <div th:utext="${selectedAlbumStats}"></div>
+
+                    <form th:if="${selectedAlbumId != null}" th:action="@{/albums/exportSingle}" method="get">
+                        <input type="hidden" name="albumId" th:value="${selectedAlbumId}" />
+                        <button type="submit" class="export-button">Export</button>
+                    </form>
+
+                </div>
+                <div th:if="${selectedAlbumStats == null}">
+                    <p>Select an album to see details</p>
+                </div>
+            </div>
+
+            <div th:case="'collection'">
+                <div th:utext="${collectionStats}">
+                </div>
+            </div>
+
+            <div th:case="'similar'">
+                <h2>Similar Tracks & Frequent Artists</h2>
+
+                <div>
+                    <p><b>Najczęściej występujące ID artystów:</b></p>
+                    <ul>
+                        <li th:each="artistId : ${mostFrequentArtistsId}"
+                            th:text="${artistId}">ID</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <p><b>Similar Tracks:</b></p>
+                    <ul>
+                        <li th:each="track : ${similarTracks}"
+                            th:text="${track.name}">Track name</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div th:case="'filter'">
+                <h2>Filter Albums</h2>
+
+                <form th:action="@{/albums/filter-by-popularity}" method="get" style="margin-bottom: 10px;">
+                    <label>Minimum popularity:</label>
+                    <input type="number" name="popularity" />
+                    <button type="submit">Filter</button>
+                </form>
+
+                <form th:action="@{/albums/filter-by-genre}" method="get" style="margin-bottom: 10px;">
+                    <label>Genre:</label>
+                    <input type="text" name="genre" placeholder="np. pop, rock..." />
+                    <button type="submit">Filter</button>
+                </form>
+
+                <form th:action="@{/albums/filter-by-artist}" method="get" style="margin-bottom: 10px;">
+                    <label>Artist contains:</label>
+                    <input type="text" name="artist" placeholder="np. Charli xcx" />
+                    <button type="submit">Filter</button>
+                </form>
+
+                <form th:action="@{/albums/filter-by-name}" method="get" style="margin-bottom: 10px;">
+                    <label>Name contains:</label>
+                    <input type="text" name="name" placeholder="np. thriller" />
+                    <button type="submit">Filter</button>
+                </form>
+
+                <form th:action="@{/albums/filter-by-total-tracks}" method="get" style="margin-bottom: 10px;">
+                    <label>Min. total tracks:</label>
+                    <input type="number" name="tracks" placeholder="np. 10" />
+                    <button type="submit">Filter</button>
+                </form>
+
+                <hr />
+
+                <h2>Order Albums</h2>
+
+                <form th:action="@{/albums/order-by-popularity}" method="get" style="margin-bottom: 10px;">
+                    <button type="submit">Order by Popularity (desc)</button>
+                </form>
+
+                <form th:action="@{/albums/order-by-release-year}" method="get">
+                    <button type="submit">Order by Release Year (asc)</button>
+                </form>
+
+                <form th:action="@{/albums/reset-filter}" method="get" class="reset-form">
+                    <button type="submit" class="reset-btn">Reset filter</button>
+                </form>
+            </div>
+
+
+
+            <div th:case="*">
+                <p>Something went wrong...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="save-load-container">
+    <form th:action="@{/albums/save-names}" method="get">
+        <button type="submit" class="save-load-btn">Save Collection</button>
+    </form>
+
+    <form th:action="@{/albums/load-names}" method="get">
+        <button type="submit" class="save-load-btn">Load Collection</button>
+    </form>
+</div>
+</body>
+</html>
+
